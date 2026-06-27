@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Discipline Forge</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="topbar" aria-label="Daily overview">
+        <div>
+          <p class="eyebrow" id="todayLabel">Today</p>
+          <h1>Discipline Forge</h1>
+        </div>
+        <div class="score-panel" aria-label="Daily score">
+          <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="ring-track" cx="60" cy="60" r="50"></circle>
+            <circle class="ring-fill" id="scoreRing" cx="60" cy="60" r="50"></circle>
+          </svg>
+          <div>
+            <span id="scoreValue">0%</span>
+            <small>daily lock</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid">
+        <aside class="panel intent-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Identity</p>
+              <h2>Today I am the person who...</h2>
+            </div>
+            <button class="icon-button" id="saveIntent" aria-label="Save intent">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"></path>
+                <path d="M17 21v-8H7v8"></path>
+                <path d="M7 3v5h8"></path>
+              </svg>
+            </button>
+          </div>
+          <textarea id="intentInput" maxlength="180" placeholder="keeps promises when nobody is watching"></textarea>
+          <div class="stats-row">
+            <div>
+              <strong id="streakDays">0</strong>
+              <span>day streak</span>
+            </div>
+            <div>
+              <strong id="totalWins">0</strong>
+              <span>wins logged</span>
+            </div>
+          </div>
+        </aside>
+
+        <section class="panel focus-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Deep Work</p>
+              <h2 id="timerDisplay">25:00</h2>
+            </div>
+            <div class="segmented" role="group" aria-label="Focus length">
+              <button data-minutes="15">15</button>
+              <button class="active" data-minutes="25">25</button>
+              <button data-minutes="45">45</button>
+            </div>
+          </div>
+          <input id="focusTask" type="text" maxlength="80" placeholder="One hard thing" />
+          <div class="timer-actions">
+            <button class="primary" id="startTimer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7V5Z"></path></svg>
+              Start
+            </button>
+            <button class="secondary" id="resetTimer">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+                <path d="M3 3v5h5"></path>
+              </svg>
+              Reset
+            </button>
+          </div>
+        </section>
+
+        <section class="panel habits-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Non-negotiables</p>
+              <h2>Habits</h2>
+            </div>
+            <form id="habitForm" class="inline-form">
+              <input id="habitInput" type="text" maxlength="42" placeholder="Add habit" />
+              <button class="icon-button" aria-label="Add habit">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 5v14"></path>
+                  <path d="M5 12h14"></path>
+                </svg>
+              </button>
+            </form>
+          </div>
+          <ul class="habit-list" id="habitList"></ul>
+        </section>
+
+        <section class="panel friction-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Friction</p>
+              <h2>Temptation plan</h2>
+            </div>
+          </div>
+          <label>
+            Trigger
+            <input id="triggerInput" type="text" maxlength="70" placeholder="When I feel the urge to drift..." />
+          </label>
+          <label>
+            Replacement
+            <input id="replacementInput" type="text" maxlength="70" placeholder="I will do this first..." />
+          </label>
+          <button class="secondary full" id="savePlan">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 6 9 17l-5-5"></path>
+            </svg>
+            Lock plan
+          </button>
+        </section>
+
+        <section class="panel commitments-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Promises</p>
+              <h2>Commitments</h2>
+            </div>
+          </div>
+          <form id="commitmentForm" class="commit-form">
+            <input id="commitmentInput" type="text" maxlength="72" placeholder="Finish one assignment draft" />
+            <button class="primary">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+              Add
+            </button>
+          </form>
+          <ul class="commitment-list" id="commitmentList"></ul>
+        </section>
+
+        <section class="panel review-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Review</p>
+              <h2>Daily close</h2>
+            </div>
+            <button class="icon-button" id="completeDay" aria-label="Complete day">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="meter">
+            <div id="meterFill"></div>
+          </div>
+          <textarea id="winInput" maxlength="160" placeholder="Win of the day"></textarea>
+          <div class="history" id="history"></div>
+        </section>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>
